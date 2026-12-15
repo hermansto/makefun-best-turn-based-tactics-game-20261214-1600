@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "outDir": "./dist",
+    "types": ["node"]
+  },
+  "include": ["makefun-game.ts"]
+}
