@@ -1,56 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Turn-Based Tactics Game</title>
-    <style>
-        body { 
-            margin: 0; 
-            overflow: hidden; 
-            background-color: #11141b; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            height: 100vh; 
-        }
-        canvas { 
-            border: 2px solid #4fc3f7; 
-            background-color: #11141b; 
-            display: block;
-        }
-        #status {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            color: #eef1f5;
-            font-family: 'Segoe UI', sans-serif;
-            font-size: 24px;
-            background-color: rgba(0, 0, 0, 0.5);
-            padding: 8px 12px;
-            border-radius: 4px;
-            z-index: 10;
-        }
-        #game-info {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            color: #eef1f5;
-            font-family: 'Segoe UI', sans-serif;
-            font-size: 20px;
-            background-color: rgba(0, 0, 0, 0.5);
-            padding: 8px 12px;
-            border-radius: 4px;
-            z-index: 10;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gridfall Tactics — Turn-Based Tactics</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: #0d1017; display: flex;
+         flex-direction: column; align-items: center; justify-content: center;
+         font-family: system-ui, sans-serif; }
+  canvas { width: min(1280px, 100vw); height: auto; display: block; }
+  #controls { display: flex; gap: 12px; padding: 10px 0 16px; }
+  button { font: bold 16px system-ui, sans-serif; padding: 10px 22px; border: 0;
+           border-radius: 10px; background: #1d5fa8; color: #fff; cursor: pointer; }
+  button:hover:not(:disabled) { background: #2a74c4; }
+  button:disabled { background: #39424f; color: #93a1b3; cursor: default; }
+  #btn-wait, #btn-restart { background: #39424f; }
+</style>
 </head>
 <body>
-    <div id="game-info">Turn: Player | Round: 1</div>
-    <canvas id="game" width="1280" height="720"></canvas>
-    <div id="status">Select a unit and move it. Press Space to confirm.</div>
-    <script src="./src/config.js"></script>
-    <script src="./src/tactics/tactics.js"></script>
-    <script src="./src/main.js"></script>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="controls">
+  <button id="btn-end">End Turn (Space)</button>
+  <button id="btn-wait">Wait</button>
+  <button id="btn-restart">Restart</button>
+</div>
+<script src="./src/tactics-game.js"></script>
 </body>
 </html>
